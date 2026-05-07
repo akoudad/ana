@@ -36,5 +36,6 @@ backups/
 audio/
 covers/
 
-# stray icon variants (only ANA.png is canonical)
+# app icon (not tracked)
+ANA.png
 ANA-modified*.png

@@ -28,7 +28,7 @@ export default function LockScreen({ lock, onUnlock }) {
 
   const unlockWithTouch = async () => {
     setError('');
-    const ok = await api.promptTouchId?.('Unlock ANA');
+    const ok = await api.promptTouchId?.('Unlock');
     if (ok) onUnlock();
     else setError('Touch ID failed');
   };
@@ -39,7 +39,7 @@ export default function LockScreen({ lock, onUnlock }) {
         <div className="w-12 h-12 rounded-xl bg-bg-3 border border-line-2 flex items-center justify-center mb-5">
           <LockKeyhole size={22} />
         </div>
-        <h1 className="text-[22px] font-semibold tracking-tight mb-1">ANA is locked</h1>
+        <h1 className="text-[22px] font-semibold tracking-tight mb-1">locked</h1>
         <div className="text-[13px] text-ink-mute mb-5">Enter your code to unlock this session.</div>
 
         <form onSubmit={unlockWithPin} className="space-y-3">

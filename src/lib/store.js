@@ -10,7 +10,7 @@ const emptyNotes = () => ({ lyrics: '', mix: '', recording: '', ideas: '', todo:
 const defaultStats = () => ({ totalPlays: 0, totalSeconds: 0, projects: {}, tracks: {} });
 const defaultSettings = () => ({
   volume: 0.9,
-  libraryName: 'ANA',
+  libraryName: '',
   handle: '',
   lock: { enabled: false, pinHash: '', touchId: false }
 });

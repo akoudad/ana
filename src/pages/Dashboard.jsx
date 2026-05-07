@@ -38,7 +38,7 @@ export default function Dashboard({ onAdd, onProfile }) {
   return (
     <>
       <Topbar
-        title={`[${lib.settings.libraryName || 'ANA'}]`}
+        title={lib.settings.libraryName ? `[${lib.settings.libraryName}]` : ''}
         onAdd={onAdd}
         onProfile={onProfile}
       />
@@ -46,7 +46,7 @@ export default function Dashboard({ onAdd, onProfile }) {
         {projects.length === 0 ? (
           <EmptyState
             icon={<Sparkles size={42} />}
-            title="welcome to ANA"
+            title="welcome"
             hint="your private music studio. create your first project and start organizing your work."
             action={<button onClick={onAdd} className="btn-primary inline-flex items-center gap-1.5"><Plus size={14} /> create project</button>}
           />
@@ -59,7 +59,7 @@ export default function Dashboard({ onAdd, onProfile }) {
               <Stat label="Completed" value={totalCompleted} icon={<Sparkles size={16} />} />
             </div>
 
-            <Section title="ANA Wrapped">
+            <Section title="Wrapped">
               <div className="grid grid-cols-[1.1fr_1fr_1.2fr] gap-4">
                 <div className="bg-bg-1 border border-line rounded-xl p-4">
                   <div className="flex items-center gap-2 text-ink-mute text-[11px] uppercase tracking-wider mb-3">

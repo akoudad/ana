@@ -14,9 +14,7 @@ export default function Sidebar() {
 
   return (
     <aside className="w-[248px] shrink-0 bg-bg-1 border-r border-line flex flex-col h-full overflow-hidden">
-      <div className="h-14 shrink-0 drag-region flex items-center pl-20 pr-4">
-        <div className="text-[15px] font-semibold tracking-wider">ANA</div>
-      </div>
+      <div className="h-14 shrink-0 drag-region flex items-center pl-20 pr-4" />
 
       <nav className="flex-1 overflow-y-auto px-2.5 pb-24 no-drag">
         <NavLink to="/" end className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>

@@ -1,12 +1,8 @@
-const { app, BrowserWindow, ipcMain, dialog, shell, Menu, nativeTheme, nativeImage, systemPreferences } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, shell, Menu, nativeTheme, systemPreferences } = require('electron');
 const path = require('path');
 const fs = require('fs');
 
-const isDev = !!process.env.ANA_DEV || !app.isPackaged;
-const appName = 'ANA';
-const appIconPath = path.join(__dirname, '..', 'ANA.png');
-const appIcon = nativeImage.createFromPath(appIconPath);
-app.setName(appName);
+const isDev = !!process.env.APP_DEV || !app.isPackaged;
 nativeTheme.themeSource = 'dark';
 
 const userData = app.getPath('userData');
@@ -31,7 +27,7 @@ function defaultLib() {
     stats: { totalPlays: 0, totalSeconds: 0, projects: {}, tracks: {} },
     settings: {
       volume: 0.9,
-      libraryName: 'ANA',
+      libraryName: '',
       handle: '',
       lock: { enabled: false, pinHash: '', touchId: false }
     }
@@ -74,8 +70,6 @@ function createWindow() {
     minWidth: 1000,
     minHeight: 640,
     backgroundColor: '#050505',
-    icon: appIconPath,
-    title: appName,
     titleBarStyle: 'hiddenInset',
     trafficLightPosition: { x: 14, y: 14 },
     vibrancy: 'under-window',
@@ -109,14 +103,6 @@ function insideManagedStorage(targetPath) {
 }
 
 app.whenReady().then(() => {
-  app.setAboutPanelOptions({
-    applicationName: appName,
-    applicationVersion: app.getVersion(),
-    iconPath: appIconPath
-  });
-  if (process.platform === 'darwin' && !appIcon.isEmpty()) {
-    app.dock.setIcon(appIcon);
-  }
   createWindow();
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
@@ -140,7 +126,7 @@ ipcMain.handle('auth:touchIdAvailable', () => {
 ipcMain.handle('auth:promptTouchId', async (_, reason) => {
   if (process.platform !== 'darwin') return false;
   try {
-    await systemPreferences.promptTouchID(reason || 'Unlock ANA');
+    await systemPreferences.promptTouchID(reason || 'Unlock');
     return true;
   } catch {
     return false;

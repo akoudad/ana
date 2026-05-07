@@ -89,7 +89,7 @@ export default function Settings({ onAdd, onProfile }) {
   const confirmImportBackup = async () => {
     const ok = await api.confirm({
       message: 'replace your current library with the imported backup?',
-      detail: 'this overwrites ANA metadata. referenced audio files on disk are not deleted.',
+      detail: 'this overwrites your library metadata. referenced audio files on disk are not deleted.',
       confirmLabel: 'import backup'
     });
     if (ok) await importBackup();
@@ -105,7 +105,7 @@ export default function Settings({ onAdd, onProfile }) {
               <input
                 value={lib.settings.libraryName || ''}
                 onChange={(e) => updateSettings({ libraryName: e.target.value })}
-                placeholder="ANA"
+                placeholder="library name"
               />
             </Field>
             <Field label="Your handle (shown on cards)">
@@ -133,7 +133,7 @@ export default function Settings({ onAdd, onProfile }) {
 
           <Section title="Security">
             <div className="text-ink-dim text-[13px] mb-3">
-              lock ANA after the app is closed. the current open session stays unlocked until you quit and relaunch.
+              lock after the app is closed. the current open session stays unlocked until you quit and relaunch.
             </div>
 
             <label className="flex items-center justify-between gap-4 bg-bg-2 border border-line rounded-lg px-3 py-2">
@@ -179,13 +179,13 @@ export default function Settings({ onAdd, onProfile }) {
               <div className="text-[11px] text-ink-mute">Touch ID is only available on supported Macs.</div>
             )}
             {touchAvailable && !lock.pinHash && (
-              <div className="text-[11px] text-ink-mute">Set a code once and ANA can use that code or Touch ID on launch.</div>
+              <div className="text-[11px] text-ink-mute">Set a code once — use that code or Touch ID on launch.</div>
             )}
           </Section>
 
           <Section title="Local storage">
             <div className="text-ink-dim text-[13px]">
-              ANA library metadata and managed cover images live here:
+              library metadata and managed cover images live here:
             </div>
             <div className="font-mono text-[11px] text-ink-mute break-all bg-bg-2 border border-line rounded-lg px-3 py-2">
               {userData || 'loading…'}
@@ -201,7 +201,7 @@ export default function Settings({ onAdd, onProfile }) {
 
           <Section title="About">
             <div className="text-ink-dim text-[13px] space-y-1">
-              <div>ANA — local-first music studio organizer</div>
+              <div>local-first music studio organizer</div>
               <div className="font-mono text-[11px] text-ink-mute">v0.1.0 · single user · offline · {lib.projects.length} projects</div>
             </div>
           </Section>
@@ -211,7 +211,7 @@ export default function Settings({ onAdd, onProfile }) {
       <Modal
         open={codeModalOpen}
         onClose={closeCodeModal}
-        title={lock.pinHash ? 'Change ANA code' : 'Set ANA code'}
+        title={lock.pinHash ? 'Change code' : 'Set code'}
         width="w-[420px]"
         footer={
           <>

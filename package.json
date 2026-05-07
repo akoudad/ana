@@ -1,7 +1,7 @@
 {
   "name": "ana",
   "version": "0.1.0",
-  "description": "ANA — local-first music studio organizer",
+  "description": "local-first music studio organizer",
   "main": "electron/main.js",
   "author": "akoudad",
   "license": "MIT",
@@ -14,7 +14,7 @@
   "scripts": {
     "dev": "concurrently -k -n vite,electron -c blue,magenta \"npm:dev:vite\" \"npm:dev:electron\"",
     "dev:vite": "vite",
-    "dev:electron": "wait-on http://localhost:5173 && cross-env ANA_DEV=1 electron .",
+    "dev:electron": "wait-on http://localhost:5173 && cross-env APP_DEV=1 electron .",
     "build:web": "vite build",
     "build": "vite build && electron-builder",
     "build:mac": "vite build && electron-builder --mac",
@@ -42,15 +42,13 @@
   },
   "build": {
     "appId": "com.ana.app",
-    "productName": "ANA",
-    "icon": "ANA.png",
+    "productName": "ana",
     "directories": {
       "output": "dist-app"
     },
     "files": [
       "dist/**",
       "electron/**",
-      "ANA.png",
       "package.json"
     ],
     "mac": {

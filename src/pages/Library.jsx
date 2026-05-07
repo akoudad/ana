@@ -146,7 +146,7 @@ export default function Library({ onAdd, onProfile, onContext, mode = 'library' 
     if (!activeFolder) return;
     const ok = await window.api.confirm({
       message: `delete folder "${activeFolder.name}"?`,
-      detail: 'projects stay in ANA and keep their order.',
+      detail: 'projects stay in your library and keep their order.',
       confirmLabel: 'delete folder'
     });
     if (!ok) return;
